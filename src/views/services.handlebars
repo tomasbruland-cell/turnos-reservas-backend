@@ -1,0 +1,23 @@
+<h1>Servicios disponibles</h1>
+
+<div id="services-container">
+  <div class="grid">
+    {{#each services}}
+      <article class="card">
+        <span class="category">{{category}}</span>
+        <h2>{{name}}</h2>
+        <p>{{description}}</p>
+        <p>{{duration}} minutos</p>
+        <p class="price">${{price}}</p>
+        <p>{{#if available}}Disponible{{else}}No disponible{{/if}}</p>
+      </article>
+    {{else}}
+      <p>No hay servicios cargados.</p>
+    {{/each}}
+  </div>
+
+  <div class="pagination">
+    {{#if hasPrevPage}}<a href="?page={{prevPage}}&limit={{limit}}">Anterior</a>{{/if}}
+    {{#if hasNextPage}}<a href="?page={{nextPage}}&limit={{limit}}">Siguiente</a>{{/if}}
+  </div>
+</div>

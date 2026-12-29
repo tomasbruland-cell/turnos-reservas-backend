@@ -39,6 +39,7 @@ export const getServiceById = async (req, res) => {
 export const createService = async (req, res) => {
   try {
     const service = await servicesService.addService(req.body);
+    req.app.get("io")?.emit("servicesUpdated");
     res.status(201).json({ status: "success", payload: service });
   } catch (error) {
     handleError(error, res);
@@ -49,6 +50,7 @@ export const updateService = async (req, res) => {
   try {
     const service = await servicesService.updateService(req.params.id, req.body);
     if (!service) return notFound(res);
+    req.app.get("io")?.emit("servicesUpdated");
     res.status(200).json({ status: "success", payload: service });
   } catch (error) {
     handleError(error, res);
@@ -59,6 +61,7 @@ export const deleteService = async (req, res) => {
   try {
     const service = await servicesService.deleteService(req.params.id);
     if (!service) return notFound(res);
+    req.app.get("io")?.emit("servicesUpdated");
     res.status(200).json({ status: "success", payload: service });
   } catch (error) {
     handleError(error, res);
